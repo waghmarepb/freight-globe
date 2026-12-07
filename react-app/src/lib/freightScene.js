@@ -96,7 +96,7 @@ function scrub(y){
 }
 
 /* ---------- hero scroll: the horizon band rises over the hero, the globe fades under it, the headline glitches out ---------- */
-const hlLines=$$('.hl .ln'), hfNav=$$('.logo,.vnav');
+const hlLines=$$('.hl .ln'), hfNav=$$('.site-bar .logo,.hnav a');
 /* Measured from the reel (30 fps, normalised to the screen height):
    - the glow's inner edge rises 1:1 with scroll from the bottom of the screen; it is an ellipse
      anchored above the top, sagging ~6% lower in the middle than at +-30% of the width;
@@ -235,7 +235,7 @@ function entrance(){
   t0Globe=performance.now();
   if(RM){root.classList.add('anim-done');entering=false;return;}
   cv.classList.remove('ent');
-  $$('.logo,.vnav a').forEach((el,i)=>fadeUp(el,i*70,700,8));
+  $$('.site-bar .logo,.hnav a').forEach((el,i)=>fadeUp(el,i*70,700,8));
   fadeUp($('.over'),150,700,10);
   const last=hlLines.map((el,i)=>{const a=glitch(el,260+i*130); a.onfinish=()=>el.classList.remove('ent'); return a;}).pop();
   last.finished.then(()=>{entering=false;});

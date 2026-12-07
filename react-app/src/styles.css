@@ -2,6 +2,7 @@
 @font-face{font-family:Archivo;src:url('./fonts/archivo.woff2') format('woff2');font-weight:400 800;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('./fonts/jetbrains-mono.woff2') format('woff2');font-weight:400 500;font-display:swap}
 :root{--ink:#111;--white:#fff;--cobalt:#2f63ff;--giant:#e9e9e9;--muted:#5d6270;--muted2:#6b6f78;--wash:#eef2ff;
+  --content-gutter:clamp(16px,2.5vw,32px);
   --uc:1px;--uv:1px;--us:1px;--u:1px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#fff;-webkit-text-size-adjust:100%}
@@ -11,20 +12,34 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- HERO ---------- */
 .hwrap{position:relative}
-.hero{position:relative;z-index:1;height:100vh;height:100svh;overflow:hidden;background:#fff}
+.hero{position:relative;z-index:1;height:100vh;height:100svh;overflow:hidden;background:#fff;padding-top:88px}
 /* desktop: the hero holds still (like the reference) while the horizon glow rises over it; the wrapper reserves the scroll */
 .sticky .hwrap{height:165vh}
 .sticky .hero{position:fixed;top:0;left:0;right:0}
 #globe{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 /* horizon glow: viewport-fixed elliptical gradient driven by scroll (see heroScroll) */
 .hz{position:fixed;inset:0;z-index:2;pointer-events:none;display:none}
-.hf{position:absolute;left:0;top:0;width:calc(1440*var(--uc));height:calc(900*var(--uc))}
-.logo{position:absolute;left:calc(40*var(--uc));top:calc(36*var(--uc));display:block}
-.logo img{display:block;height:calc(40*var(--uc));width:auto;max-width:calc(180*var(--uc))}
-.vnav{position:absolute;left:calc(218*var(--uc));top:calc(77*var(--uc));list-style:none}
-.vnav a{display:block;font:400 max(calc(13*var(--uc)),11px)/1 'JetBrains Mono',monospace;letter-spacing:.09em;
-  padding:calc(6.1*var(--uc)) 0;text-transform:uppercase}
-.vnav a:hover{color:var(--cobalt)}
+.site-bar{position:fixed;left:calc(218 * var(--uc));top:calc(14px + env(safe-area-inset-top,0px));z-index:100;
+  transform:none;width:min(calc(1440 * var(--uc)),calc(100vw - 2 * var(--content-gutter)));
+  pointer-events:none;border-radius:14px;
+  background:rgba(255,255,255,.92);border:1px solid rgba(17,17,17,.08);
+  box-shadow:0 10px 36px rgba(15,23,42,.1),0 2px 8px rgba(15,23,42,.04);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:box-shadow .25s ease}
+.site-bar:hover{box-shadow:0 14px 40px rgba(15,23,42,.12),0 4px 12px rgba(15,23,42,.05)}
+.site-bar-inner{width:100%;margin:0;padding:10px var(--content-gutter);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px}
+.site-bar a,.site-bar button{pointer-events:auto}
+.logo{display:block;flex:none}
+.logo img{display:block;height:40px;width:auto;max-width:min(200px,46vw)}
+.site-nav{flex:none;margin-left:auto}
+.hnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 22px;list-style:none;margin:0;padding:0}
+.hnav a{display:inline-block;font:400 12px/1.2 'JetBrains Mono',monospace;letter-spacing:.09em;
+  padding:8px 4px;text-transform:uppercase;white-space:nowrap;
+  transition:color .2s ease}
+.hnav a:hover{color:var(--cobalt)}
+.hf{position:absolute;left:0;top:0;width:calc(1440*var(--uc));height:calc(900*var(--uc));pointer-events:none}
+.hf .copy,.hf .btns a{pointer-events:auto}
 .copy{position:absolute;left:calc(218*var(--uc));top:calc(294*var(--uc));width:calc(560*var(--uc))}
 .over{font:700 max(calc(19.2*var(--uc)),12px)/1 Archivo,sans-serif;color:var(--cobalt);text-transform:uppercase;letter-spacing:-.005em}
 .hl{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;color:var(--ink);
@@ -100,12 +115,15 @@ a{color:inherit;text-decoration:none}
 /* ---------- PHONES / PORTRAIT ---------- */
 /* port = portrait screens, land = short landscape phones, hp = handling phone framing */
   .m-port .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-  .m-port .hf{position:relative;width:auto;height:auto;padding:22px 18px 0;z-index:2;overflow:visible}
-  .m-port .logo{position:static}
-  .m-port .logo img{height:36px;max-width:min(52vw,180px)}
-  .m-port .vnav{position:absolute;left:auto;right:16px;top:18px;text-align:right;max-width:46vw}
-  .m-port .vnav a{font-size:10px;padding:3px 0;letter-spacing:.06em;line-height:1.35}
-  .m-port .copy{position:static;width:auto;margin-top:clamp(44px,9vh,96px)}
+  .m-port .hero{padding-top:76px;min-height:100svh}
+  .m-port .site-bar{left:18px;transform:none;top:calc(10px + env(safe-area-inset-top,0px));
+    width:calc(100vw - 18px - var(--content-gutter));max-width:none;border-radius:12px}
+  .m-port .site-bar-inner{padding:8px 16px;min-height:48px;align-items:flex-start}
+  .m-port .logo img{height:32px;max-width:min(44vw,160px)}
+  .m-port .hnav{gap:4px 12px;max-width:52%}
+  .m-port .hnav a{font-size:10px;letter-spacing:.06em;padding:6px 2px}
+  .m-port .hf{position:relative;width:auto;height:auto;padding:0 18px;z-index:2;overflow:visible}
+  .m-port .copy{position:static;width:auto;margin-top:clamp(20px,5vh,48px)}
   .m-port .over{font-size:14px}
   .m-port .hl{font-size:clamp(36px,11.2vw,72px);margin-top:12px}
   .m-port .hl .ln{white-space:normal;overflow-wrap:break-word}

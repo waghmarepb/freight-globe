@@ -1,0 +1,17 @@
+{
+  "name": "Navixpress Logistics LLP",
+  "short_name": "Navixpress",
+  "description": "One window solution for ocean, air and land freight. ISO 9001 :2015 certified.",
+  "icons": [
+    {
+      "src": "/assets/logo/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#2f63ff",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "lang": "en-IN"
+}

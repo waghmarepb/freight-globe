@@ -6,18 +6,22 @@ export default function Hero() {
           <div className="gwrap" id="gwrap">
             <canvas id="globe" className="ent" aria-hidden="true"></canvas>
           </div>
+          <header className="site-bar" id="site-bar">
+            <div className="site-bar-inner">
+              <a className="logo ent" href="#top" aria-label="Navixpress home">
+                <img src="/assets/logo/logo.png" width={160} height={40} alt="Navixpress Logistics LLP" />
+              </a>
+              <nav className="site-nav" aria-label="Primary">
+                <ul className="hnav">
+                  <li><a className="ent" href="#about">About</a></li>
+                  <li><a className="ent" href="#services">Services</a></li>
+                  <li><a className="ent" href="#sectors">Sectors</a></li>
+                  <li><a className="ent" href="#contact">Contact</a></li>
+                </ul>
+              </nav>
+            </div>
+          </header>
           <div className="hf" id="hf">
-            <a className="logo ent" href="#top" aria-label="Navixpress home">
-              <img src="/assets/logo/logo.png" width={160} height={40} alt="Navixpress Logistics LLP" />
-            </a>
-            <nav aria-label="Primary">
-              <ul className="vnav">
-                <li><a className="ent" href="#about">About</a></li>
-                <li><a className="ent" href="#services">Services</a></li>
-                <li><a className="ent" href="#sectors">Sectors</a></li>
-                <li><a className="ent" href="#contact">Contact</a></li>
-              </ul>
-            </nav>
             <div className="copy" id="copy">
               <p className="over ent">Committed for on-time delivery</p>
               <h1 className="hl">
