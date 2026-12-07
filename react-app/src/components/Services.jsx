@@ -1,12 +1,12 @@
 const CARDS = [
   {
-    title: ['Air', 'freight'],
-    text: 'Express, priority and deferred options across global lanes, booked and tracked end to end.',
+    title: ['Air', 'Freight'],
+    text: 'Air Freight — customized global air movement as part of our integrated logistics network.',
     icon: <path d="M4 22l8 1 7-6-9-9 3-1 13 7 6-5c2-1 4 0 3 2l-5 6 3 14-2 2-8-10-6 5 1 6-2 1-4-7-7-4z" />,
   },
   {
-    title: ['Ocean', 'freight'],
-    text: 'FCL and LCL sailings on every major trade lane, with carrier choice based on cost and transit time.',
+    title: ['Ocean', 'Freight'],
+    text: 'Ocean Freight — sea freight solutions across trade lanes with service excellence at the core.',
     icon: (
       <>
         <path d="M4 24h30l-4 8H8z" />
@@ -15,18 +15,8 @@ const CARDS = [
     ),
   },
   {
-    title: ['Customs', 'brokerage'],
-    text: 'Licensed in-house brokers for classification, duties and inspections, so goods clear first time.',
-    icon: (
-      <>
-        <path d="M9 4h14l7 7v23H9z" />
-        <path d="M23 4v7h7M14 22l4 4 7-8" />
-      </>
-    ),
-  },
-  {
-    title: ['Warehousing', 'and 3PL'],
-    text: 'Bonded and general storage, pick and pack, and distribution that plugs straight into transport.',
+    title: ['Ware-', 'housing'],
+    text: 'Warehousing — storage and handling aligned with your wider supply chain needs.',
     icon: (
       <>
         <path d="M3 15L19 5l16 10v19H3z" />
@@ -35,8 +25,39 @@ const CARDS = [
     ),
   },
   {
-    title: ['Project', 'cargo'],
-    text: 'Oversized and heavy-lift moves, engineered, permitted and escorted from factory to foundation.',
+    title: ['Customs', 'Brokerage'],
+    text: 'Customs Brokerage — clearance support through transport, delivery and documentation.',
+    icon: (
+      <>
+        <path d="M9 4h14l7 7v23H9z" />
+        <path d="M23 4v7h7M14 22l4 4 7-8" />
+      </>
+    ),
+  },
+  {
+    title: ['Inland', 'Transportation'],
+    text: 'Inland Transportation — land transportation connecting ports, airports and destinations.',
+    icon: (
+      <>
+        <path d="M6 28h22v4H6zM8 28v-8h16v8M12 20V14h8v6" />
+        <circle cx="11" cy="32" r="2" />
+        <circle cx="23" cy="32" r="2" />
+      </>
+    ),
+  },
+  {
+    title: ['Door-To-', 'Door Delivery'],
+    text: 'Door-To-Door Delivery — one window coordination from origin through final delivery.',
+    icon: (
+      <>
+        <path d="M6 10h12v18H6z" />
+        <path d="M18 16h10v12H18zM10 28v6M22 28v6" />
+      </>
+    ),
+  },
+  {
+    title: ['Project', 'Logistics'],
+    text: 'Project Logistics — engineered moves for oversized and complex cargo requirements.',
     icon: (
       <>
         <path d="M19 3v8M15 11h8M19 11v5a3 3 0 1 1-3 3" />
@@ -63,16 +84,18 @@ export default function Services() {
           <div className="strip" id="strip">
             <div className="lead">
               <h2>
-                Everything your<br />freight needs.<br /><b>Under one group.</b>
+                Our<br />services.<br /><b>One group.</b>
               </h2>
               <div className="cols">
                 <p>
-                  From air to sea, from customs clearance to the last mile, we bring decades of practice to
-                  every freight discipline.
+                  With Navixpress, you get logistics solutions precisely tailored to your individual
+                  requirements. Owing to years of experience and a committed team, our solutions are designed
+                  to cover every aspect of the Logistics Supply Chain with redundancies built in for any
+                  exigencies.
                 </p>
                 <p>
-                  One integrated network means one partner, one point of contact and full visibility from
-                  origin to destination.
+                  Air Freight, Ocean Freight, Warehousing, Customs Brokerage, Inland Transportation,
+                  Door-To-Door Delivery and Project Logistics—delivered with personal attention.
                 </p>
               </div>
             </div>
@@ -80,13 +103,17 @@ export default function Services() {
               {CARDS.map((c) => (
                 <article className="card" key={c.title.join(' ')}>
                   <svg viewBox="0 0 38 38">{c.icon}</svg>
-                  <h3>{c.title[0]}<br />{c.title[1]}</h3>
+                  <h3>
+                    {c.title[0]}
+                    <br />
+                    {c.title[1]}
+                  </h3>
                   <p>{c.text}</p>
                 </article>
               ))}
             </div>
           </div>
-          <a className="spill" href="#services">Our services</a>
+          <a className="spill" href="#sectors">Deals in sectors</a>
         </div>
       </div>
     </section>

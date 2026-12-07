@@ -1,4 +1,4 @@
-/* Scroll/canvas engine for the KV Freight page — ported 1:1 from the original inline script.
+/* Scroll/canvas engine for the Navixpress landing page — ported 1:1 from the original inline script.
    Call initFreightScene() after the markup has mounted; it returns a cleanup function. */
 import landDots from '../data/landDots.json';
 

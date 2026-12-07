@@ -19,8 +19,8 @@ a{color:inherit;text-decoration:none}
 /* horizon glow: viewport-fixed elliptical gradient driven by scroll (see heroScroll) */
 .hz{position:fixed;inset:0;z-index:2;pointer-events:none;display:none}
 .hf{position:absolute;left:0;top:0;width:calc(1440*var(--uc));height:calc(900*var(--uc))}
-.logo{position:absolute;left:calc(40*var(--uc));top:calc(36*var(--uc));width:calc(71*var(--uc));display:block}
-.logo svg{display:block;width:100%;height:auto}
+.logo{position:absolute;left:calc(40*var(--uc));top:calc(36*var(--uc));display:block}
+.logo img{display:block;height:calc(40*var(--uc));width:auto;max-width:calc(180*var(--uc))}
 .vnav{position:absolute;left:calc(218*var(--uc));top:calc(77*var(--uc));list-style:none}
 .vnav a{display:block;font:400 max(calc(13*var(--uc)),11px)/1 'JetBrains Mono',monospace;letter-spacing:.09em;
   padding:calc(6.1*var(--uc)) 0;text-transform:uppercase}
@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 .stats{position:relative;z-index:3;background:transparent}
 /* desktop: photo + headline stay pinned (sticky) while the right column of intro and stats scrolls past, as in the reel */
 .stats .pin{position:sticky;top:min(0px,calc(100vh - 900*var(--us)));height:calc(900*var(--us));z-index:1}
-.stats .col{position:relative;margin-top:calc(-900*var(--us));height:calc((371 + 5*166 + 140)*var(--us))}
+.stats .col{position:relative;margin-top:calc(-900*var(--us));height:calc((371 + 5*166 + 140 + 480)*var(--us))}
 .track{z-index:4}
 .stats .ph{position:absolute;left:calc(64*var(--us));top:calc(93*var(--us));width:calc(440*var(--us));height:calc(236*var(--us));overflow:hidden;background:#1d3b44}
 .stats .ph i{position:absolute;inset:0;background:url("/assets/hf-20261116-131941-31d10ef7-4bff-4a6b-94a7-27e15c950f26.webp") 50% 50%/cover no-repeat}
@@ -55,6 +55,8 @@ a{color:inherit;text-decoration:none}
 .stats .links{display:flex;gap:calc(26*var(--us));margin-top:calc(22*var(--us))}
 .stats .links a{color:var(--ink);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
 .stats .links a:hover{color:var(--cobalt)}
+.stats .commitments{margin-top:calc(22*var(--us));padding-left:1.1em;font-size:max(calc(15*var(--us)),12px);line-height:1.45;color:var(--muted2);list-style:disc}
+.stats .commitments li + li{margin-top:calc(10*var(--us))}
 .stats .big{position:absolute;left:calc(64*var(--us));top:calc(383*var(--us));font-family:Anton,Impact,sans-serif;text-transform:uppercase;
   font-size:calc(105*var(--us));line-height:1;letter-spacing:.02em;color:var(--ink)}
 .stats .big .ln{display:block;white-space:nowrap}
@@ -98,13 +100,15 @@ a{color:inherit;text-decoration:none}
 /* ---------- PHONES / PORTRAIT ---------- */
 /* port = portrait screens, land = short landscape phones, hp = handling phone framing */
   .m-port .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
-  .m-port .hf{position:relative;width:auto;height:auto;padding:22px 22px 0;z-index:2}
-  .m-port .logo{position:static;width:58px}
-  .m-port .vnav{position:absolute;left:auto;right:22px;top:20px;text-align:right}
-  .m-port .vnav a{font-size:12px;padding:4px 0}
+  .m-port .hf{position:relative;width:auto;height:auto;padding:22px 18px 0;z-index:2;overflow:visible}
+  .m-port .logo{position:static}
+  .m-port .logo img{height:36px;max-width:min(52vw,180px)}
+  .m-port .vnav{position:absolute;left:auto;right:16px;top:18px;text-align:right;max-width:46vw}
+  .m-port .vnav a{font-size:10px;padding:3px 0;letter-spacing:.06em;line-height:1.35}
   .m-port .copy{position:static;width:auto;margin-top:clamp(44px,9vh,96px)}
   .m-port .over{font-size:14px}
-  .m-port .hl{font-size:min(23vw,150px);margin-top:12px}
+  .m-port .hl{font-size:clamp(36px,11.2vw,72px);margin-top:12px}
+  .m-port .hl .ln{white-space:normal;overflow-wrap:break-word}
   .m-port .lede{font-size:15px;margin-top:20px;max-width:420px}
   .m-port .btns{gap:10px;margin-top:20px}
   .m-port .btn{height:40px;padding:0 20px;font-size:11px}
@@ -141,6 +145,73 @@ a{color:inherit;text-decoration:none}
   .m-land .card h3{font-size:calc(22*var(--u));margin-top:calc(12*var(--u))}
   .m-land .card p{font-size:max(calc(12*var(--u)),10px);margin-top:calc(8*var(--u))}
   .m-land .spill{bottom:calc(12*var(--u))}
+/* ---------- SECTORS ---------- */
+.sectors{position:relative;z-index:5;background:#fff;border-top:1px solid #e8eaef;padding:calc(80*var(--u)) calc(64*var(--u))}
+.sectors-inner{max-width:calc(960*var(--u));margin:0 auto}
+.sectors-over{font-size:max(calc(11*var(--u)),10px);letter-spacing:.12em;text-transform:uppercase;color:var(--cobalt)}
+.sectors-title{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:calc(64*var(--u));line-height:1;text-transform:uppercase;margin-top:calc(12*var(--u))}
+.sectors-lede{font-size:max(calc(17*var(--u)),14px);line-height:1.5;color:var(--muted2);margin-top:calc(24*var(--u));max-width:calc(720*var(--u))}
+.sectors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(12*var(--u)) calc(28*var(--u));margin-top:calc(36*var(--u));list-style:none;font-size:max(calc(15*var(--u)),13px);line-height:1.4;color:var(--ink)}
+.sectors-grid li{padding:calc(12*var(--u)) 0;border-bottom:1px solid #e8eaef}
+.sectors-presence{margin-top:calc(40*var(--u));font-size:max(calc(15*var(--u)),13px);color:var(--muted2)}
+.sectors-presence strong{color:var(--ink);font-weight:600}
+.m-port .sectors,.m-land .sectors{padding:56px 22px}
+.m-port .sectors-grid,.m-land .sectors-grid{grid-template-columns:1fr}
+
+/* ---------- CONTACT / FOOTER ---------- */
+.contact{position:relative;z-index:6;background:var(--ink);color:#fff;padding:calc(64*var(--u)) calc(64*var(--u)) calc(40*var(--u))}
+.contact-inner{max-width:calc(1120*var(--u));margin:0 auto}
+.contact-top{display:flex;align-items:center;gap:calc(32*var(--u));padding-bottom:calc(40*var(--u));border-bottom:1px solid rgba(255,255,255,.12)}
+.contact-brand{flex:none;background:#fff;border-radius:calc(8*var(--u));padding:calc(10*var(--u)) calc(16*var(--u))}
+.contact-brand img{display:block;height:calc(56*var(--u));width:auto}
+.contact-company{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:calc(36*var(--u));line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.contact-iso{font-size:max(calc(15*var(--u)),13px);color:rgba(255,255,255,.75);margin-top:calc(10*var(--u))}
+.contact-main{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(40*var(--u));padding:calc(40*var(--u)) 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.contact-label{font:500 max(calc(11*var(--u)),10px)/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin-bottom:calc(16*var(--u))}
+.contact-text{font-size:max(calc(16*var(--u)),14px);line-height:1.6;color:rgba(255,255,255,.9)}
+.contact-dl{display:grid;gap:calc(14*var(--u))}
+.contact-dl dt{font:500 max(calc(10*var(--u)),9px)/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:calc(4*var(--u))}
+.contact-dl dd{font-size:max(calc(16*var(--u)),14px)}
+.contact-dl a{color:#fff;text-decoration:underline;text-underline-offset:.25em}
+.contact-dl a:hover{color:var(--cobalt)}
+.contact-bottom{margin-top:28px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);position:relative;z-index:2}
+.contact-reg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 32px;padding:0}
+.contact-reg-item{font-size:max(13px,calc(13*var(--u)));color:rgba(255,255,255,.82);line-height:1.5}
+.contact-reg-label{color:rgba(255,255,255,.55)}
+.contact-legal-wrap{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+.contact-legal-heading{margin-bottom:12px}
+.contact-legal-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;row-gap:10px;font-size:13px;line-height:1.4}
+.contact-legal-list li{display:flex;align-items:center}
+.contact-legal-list li+li::before{content:"·";margin:0 14px;color:rgba(255,255,255,.35);font-weight:400}
+.contact-legal-list a{color:rgba(255,255,255,.9);text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px;white-space:nowrap}
+.contact-legal-list a:hover{color:var(--cobalt)}
+.contact-thanks{margin-top:20px;font-family:Anton,Impact,sans-serif;font-size:clamp(32px,5vw,48px);line-height:1;text-transform:uppercase;text-align:center;color:rgba(255,255,255,.12);position:relative;z-index:1;pointer-events:none}
+.m-port .contact,.m-land .contact{padding:48px 22px 32px}
+.m-port .contact-top,.m-land .contact-top{flex-direction:column;align-items:flex-start}
+.m-port .contact-main,.m-land .contact-main{grid-template-columns:1fr;gap:32px}
+.m-port .contact-reg,.m-land .contact-reg{grid-template-columns:1fr}
+.m-port .contact-company,.m-land .contact-company{font-size:clamp(22px,7vw,36px)}
+.m-port .contact-legal-list,.m-land .contact-legal-list{flex-direction:column;align-items:flex-start;row-gap:12px}
+.m-port .contact-legal-list li+li::before,.m-land .contact-legal-list li+li::before{content:none;margin:0}
+.m-port .stats .commitments,.m-land .stats .commitments{font-size:14px}
+
+/* ---------- LEGAL PAGES ---------- */
+.legal-page{min-height:100svh;background:#fff;color:var(--ink)}
+.legal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid #e8eaef;flex-wrap:wrap}
+.legal-logo img{display:block;height:40px;width:auto}
+.legal-back{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.legal-main{max-width:720px;margin:0 auto;padding:40px 22px 56px}
+.legal-main h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,8vw,48px);line-height:1.05;text-transform:uppercase}
+.legal-main h2{font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin:28px 0 12px}
+.legal-main p,.legal-main li{font-size:15px;line-height:1.6;color:var(--muted2)}
+.legal-main a{color:var(--cobalt);text-decoration:underline;text-underline-offset:.2em}
+.legal-updated{font-size:13px;color:var(--muted);margin-top:8px}
+.legal-list{margin:8px 0 0 1.1em}
+.legal-list li + li{margin-top:8px}
+.legal-foot{border-top:1px solid #e8eaef;padding:24px 22px 32px;text-align:center;font-size:11px;color:var(--muted)}
+.legal-foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-bottom:12px}
+.legal-foot-nav a{color:var(--ink);text-decoration:underline}
+
 @media (prefers-reduced-motion:reduce){
   .js-anim .ent{opacity:1}
   .speed,.spill{transition:none}
