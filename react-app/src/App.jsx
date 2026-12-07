@@ -7,8 +7,17 @@ import Contact from './components/Contact.jsx';
 import LegalNotice from './pages/LegalNotice.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
 import TermsOfService from './pages/TermsOfService.jsx';
-import useLegalRoute from './hooks/useLegalRoute.js';
+import ServicePage from './pages/ServicePage.jsx';
+import ServiceNotFound from './pages/ServiceNotFound.jsx';
+import ServicesIndex from './pages/ServicesIndex.jsx';
+import SectorPage from './pages/SectorPage.jsx';
+import SectorNotFound from './pages/SectorNotFound.jsx';
+import SectorsIndex from './pages/SectorsIndex.jsx';
+import useAppRoute from './hooks/useAppRoute.js';
+import { getServiceBySlug } from './data/services.js';
+import { getSectorBySlug } from './data/sectors.js';
 import { initFreightScene } from './lib/freightScene.js';
+import { mountStatsReveal } from './lib/statsReveal.js';
 
 const LEGAL_PAGES = {
   legal: LegalNotice,
@@ -17,15 +26,38 @@ const LEGAL_PAGES = {
 };
 
 export default function App() {
-  const legalRoute = useLegalRoute();
-  const LegalPage = legalRoute ? LEGAL_PAGES[legalRoute] : null;
+  const route = useAppRoute();
+
+  const isHome = !route;
+  const LegalPage = route?.type === 'legal' ? LEGAL_PAGES[route.key] : null;
+  const service = route?.type === 'service' ? getServiceBySlug(route.slug) : null;
+  const sector = route?.type === 'sector' ? getSectorBySlug(route.slug) : null;
 
   useLayoutEffect(() => {
-    if (LegalPage) return undefined;
-    return initFreightScene();
-  }, [LegalPage]);
+    if (!isHome) return undefined;
+    const statsRoot = document.getElementById('about');
+    const cleanupStats = statsRoot ? mountStatsReveal(statsRoot) : () => {};
+    let cleanupScene = () => {};
+    try {
+      cleanupScene = initFreightScene();
+    } catch (err) {
+      console.error('[freight-globe] initFreightScene failed', err);
+    }
+    return () => {
+      cleanupStats();
+      cleanupScene();
+    };
+  }, [isHome]);
 
   if (LegalPage) return <LegalPage />;
+  if (route?.type === 'services') return <ServicesIndex />;
+  if (route?.type === 'service') {
+    return service ? <ServicePage service={service} /> : <ServiceNotFound />;
+  }
+  if (route?.type === 'sectors') return <SectorsIndex />;
+  if (route?.type === 'sector') {
+    return sector ? <SectorPage sector={sector} /> : <SectorNotFound />;
+  }
 
   return (
     <>

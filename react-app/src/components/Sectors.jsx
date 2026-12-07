@@ -1,17 +1,4 @@
-const SECTORS = [
-  'Food & Beverage',
-  'Conventional and Non-Conventional Energy',
-  'Health Care',
-  'Chemicals',
-  'Oil and Gas',
-  'Textiles',
-  'Automotive',
-  'Engineering',
-  'Packages/Express',
-  'Pharmaceutical',
-  'Heavy Industries',
-  'Argo/Agriculture Industry',
-];
+import { SECTORS, sectorHref } from '../data/sectors.js';
 
 export default function Sectors() {
   return (
@@ -25,12 +12,17 @@ export default function Sectors() {
           of the Logistics Supply Chain with redundancies built in for any exigencies.
         </p>
         <ul className="sectors-grid">
-          {SECTORS.map((name) => (
-            <li key={name}>{name}</li>
+          {SECTORS.map((s) => (
+            <li key={s.slug}>
+              <a className="sectors-link" href={sectorHref(s.slug)}>
+                {s.name}
+              </a>
+            </li>
           ))}
         </ul>
         <p className="sectors-presence">
-          <strong>Our presence — India:</strong> Mumbai, Pune
+          <strong>Our presence — India:</strong> Mumbai, Pune ·{' '}
+          <a className="sectors-all" href="#/sectors">View all sector pages</a>
         </p>
       </div>
     </section>

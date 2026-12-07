@@ -290,41 +290,6 @@ function entrance(){
   timers.push(setTimeout(()=>{root.classList.add('anim-done');entering=false;hlLines.forEach(el=>el.classList.remove('ent'));},4000));
 }
 
-/* ---------- stats reveal ---------- */
-const fmt=(v,f)=>f==='k'?Math.round(v).toString().replace(/\B(?=(\d{3})+$)/g,' '):f==='d1'?v.toFixed(1):String(Math.round(v));
-const statsParts={
-  top(){
-    $('.stats .ph').animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1100,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'});
-    $('.stats .ph i').animate([{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:1600,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'});
-    fadeUp($('.stats .intro'),250,900);
-  },
-  big(){ $$('.stats .big .ln').forEach((el,i)=>glitch(el,i*130)); },
-  // one stat at a time as it scrolls in: fade up, the number glitches in (double exposure, as in the reel) and counts up
-  num(li,i){
-    const n=li.querySelector('.n'), f=n.dataset.fmt, suf=n.dataset.suf||'', to=+n.dataset.to, d=1600, t0=performance.now();
-    fadeUp(li,0,700,12); glitch(n,60);
-    if(i>0) li.animate([{'--hl':0},{'--hl':1}],{duration:900,delay:60,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'});
-    if(f==='raw') return;
-    const tick=now=>{const k=clamp((now-t0)/d), e=1-Math.pow(1-k,3); n.textContent=fmt(to*e,f)+suf; if(k<1 && alive) requestAnimationFrame(tick);};
-    requestAnimationFrame(tick);
-  }
-};
-if(window.CSS&&CSS.registerProperty){try{CSS.registerProperty({name:'--hl',syntax:'<number>',inherits:false,initialValue:'1'});}catch(e){}}
-if(!RM){
-  $$('.stats .nums .n').forEach(n=>{ if(n.dataset.fmt!=='raw') n.textContent=fmt(0,n.dataset.fmt)+n.dataset.suf; });
-  $$('.stats .nums li').forEach((li,i)=>{
-    li.style.opacity=0;
-    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();li.style.opacity='';statsParts.num(li,i);}},{threshold:0,rootMargin:'0px 0px -15% 0px'});
-    io.observe(li); observers.push(io);
-  });
-  // each group reveals once its top passes 85% of the viewport (works for the tall stacked phone layout too)
-  [['top',['.stats .ph','.stats .intro'],'.stats .ph'],['big',['.stats .big .ln'],'.stats .big']].forEach(([k,sels,trig])=>{
-    const els=sels.flatMap(s=>$$(s)); els.forEach(el=>el.style.opacity=0);
-    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();els.forEach(el=>el.style.opacity='');statsParts[k]();}},{threshold:0,rootMargin:'0px 0px -15% 0px'});
-    io.observe($(trig)); observers.push(io);
-  });
-}
-
 /* ---------- recorder hooks ---------- */
 if(REC){
   window.__recTime=(vid,t)=>{ // t in s; drives the handling section like the original 11 s timeline

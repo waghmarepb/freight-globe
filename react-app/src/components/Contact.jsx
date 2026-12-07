@@ -1,14 +1,5 @@
 import { COMPANY } from '../data/company.js';
-
-const SERVICES = [
-  'Air Freight',
-  'Ocean Freight',
-  'Warehousing',
-  'Customs Brokerage',
-  'Inland Transportation',
-  'Door-To-Door Delivery',
-  'Project Logistics',
-];
+import { SERVICES, serviceHref } from '../data/services.js';
 
 const REGISTRATION = [
   { label: 'GST', value: COMPANY.gst },
@@ -54,8 +45,8 @@ export default function Contact() {
             <h3 id="services-heading" className="contact-label">Services</h3>
             <ul className="contact-links">
               {SERVICES.map((s) => (
-                <li key={s}>
-                  <a href="#services">{s}</a>
+                <li key={s.slug}>
+                  <a href={serviceHref(s.slug)}>{s.name}</a>
                 </li>
               ))}
             </ul>
