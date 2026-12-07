@@ -1,6 +1,7 @@
 /* Scroll/canvas engine for the Navixpress landing page — ported 1:1 from the original inline script.
    Call initFreightScene() after the markup has mounted; it returns a cleanup function. */
 import landDots from '../data/landDots.json';
+import { CONTAINER_BOXES, CONTAINER_FIRST, CONTAINER_FPS } from '../data/containerTrack.js';
 
 export function initFreightScene(){
 let alive=true, rafId=0;
@@ -12,6 +13,9 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const gwrap=$('#gwrap'), copy=$('#copy'), hero=$('.hero'), hwrap=$('#hwrap'), hz=$('#hz'), cv=$('#globe'), gx=cv.getContext('2d');
 let G={ox:0,oy:0,s:1,w:0,h:0,dpr:1,label:12.5}, hwrapH=0, heroE=1, stickyMode=false;
 const track=$('#services'), scene=$('#scene'), video=$('#clip'), giant=$('#giant'), strip=$('#strip'), cards=$$('.card'), kmh=$('#kmh');
+const cbrand=$('#cbrand'), cbW=cbrand?.querySelector('.cb-w'), cbC=cbrand?.querySelector('.cb-c');
+const HAS_RVFC='requestVideoFrameCallback' in HTMLVideoElement.prototype;
+let VB={l:0,t:0,w:0,h:0}, brandOn=false, brandT=0, grid=false;
 const A=2.4; let B=1, vw=0, vh=0, phone=false, H=0, edge=0, stripW=0, giantW=0, trackTop=0;
 
 /* ---------- layout ---------- */
@@ -55,19 +59,55 @@ function layout(){
   else { W=1.55*vw; Hc=W*1080/1920; L=vw/2-0.40*W; T=0.36*vh-0.448*Hc; }
   Object.assign(video.style,{width:W+'px',height:Hc+'px',left:L+'px',top:T+'px'});
   H=Hc; edge=T+0.448*Hc;
+  VB={l:L,t:T,w:W,h:Hc};
+  brandOn = vw>900;            // box data is measured on the desktop clip; the phone clip is a different file
+  placeBrand(brandT);
   scene.style.setProperty('--edge-px',edge+'px');
   scene.style.setProperty('--line',(T+0.9*Hc)+'px');
   const want = vw<=900 ? 'b3718419-7a0a-478d-bfb0-0ff8bef7f3f7' : '409763c0-95f4-49d3-a601-dc564d55072b';
   const src = vw<=900 ? 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/'+want+'.mp4' : '/assets/'+want+'.mp4';
   if(!video.src.includes(want)){ video.src=src; video.load(); }
+  // desktop/tablet: all services on one screen (no sideways strip); phones keep the sideways strip
+  grid = !hp;
+  root.classList.toggle('svc-grid',grid);
+  giant.style.fontSize='';
   stripW = strip.scrollWidth; giantW = giant.scrollWidth;
-  B = (stripW + 0.45*vw)/vw*1.1;
+  if(grid){
+    const fs0=parseFloat(getComputedStyle(giant).fontSize), k=Math.min(1,0.94*vw/giantW), fs=fs0*k;
+    giant.style.fontSize=fs+'px'; scene.style.setProperty('--gfs',fs+'px');
+    giant.style.transform=`translate3d(${((vw-giantW*k)/2).toFixed(1)}px,0,0)`;
+    strip.style.transform='';
+    B = 0.8;                                   // a short hold so the services can be read before the next section
+  } else {
+    scene.style.removeProperty('--gfs');
+    B = (stripW + 0.45*vw)/vw*1.1;
+  }
   track.style.height = ((1+A+B)*vh)+'px';
   trackTop = track.getBoundingClientRect().top + scrollY;
   stickyMode = root.classList.contains('sticky');
   if(stickyMode){ hwrap.style.height=''; hwrapH = 1.65*vh; }
   else { hwrapH = Math.max(1.65*vh, hero.offsetHeight + 0.12*vh); hwrap.style.height = hwrapH+'px'; }
   trackTop = track.getBoundingClientRect().top + scrollY;
+}
+
+/* ---------- container branding: sits on the 40 ft container once it has turned side-on ---------- */
+function placeBrand(t){
+  brandT=t;
+  const f=Math.floor(t*CONTAINER_FPS+0.02)-CONTAINER_FIRST;
+  if(!cbrand || !cbW || !cbC || !brandOn || f<0 || !VB.w){ if(cbrand) cbrand.style.opacity=0; return; }
+  const b=CONTAINER_BOXES[Math.min(f,CONTAINER_BOXES.length-1)];
+  const x=VB.l+b[0]*VB.w, y=VB.t+b[1]*VB.h;
+  cbrand.style.width=((b[2]-b[0])*VB.w).toFixed(1)+'px';
+  cbrand.style.height=((b[3]-b[1])*VB.h).toFixed(1)+'px';
+  cbrand.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+  cbrand.style.opacity=clamp((f+1)/4).toFixed(2);          // fades in as the container finishes turning
+  cbW.style.opacity=((1-clamp((b[4]-0.3)/0.3))*0.94).toFixed(2);   // white paint on the navy container
+  cbC.style.opacity=clamp((b[4]-0.35)/0.3).toFixed(2);              // full-colour logo once it turns grey
+}
+let rvfcId=0;
+if(HAS_RVFC){                                                // follow the frame actually on screen
+  const onVF=(now,meta)=>{ if(!alive) return; placeBrand(meta.mediaTime); rvfcId=video.requestVideoFrameCallback(onVF); };
+  rvfcId=video.requestVideoFrameCallback(onVF);
 }
 
 /* ---------- handling scrub ---------- */
@@ -83,7 +123,13 @@ function scrub(y){
   cur += (target-cur)*0.2;
   if(REC) cur=target;
   if(video.readyState>=1 && !seeking && Math.abs(video.currentTime-cur)>1/60){ try{video.currentTime=cur;}catch(e){} }
+  if(!HAS_RVFC || REC) placeBrand(REC?cur:video.currentTime);
   scene.style.setProperty('--ph', q>=0.94?1:0);
+  if(grid){                                   // one screen: cards light up left to right as the clip ends
+    const p=clamp((local-(A-0.15)*vh)/(0.6*vh));
+    cards.forEach((c,i)=>c.style.setProperty('--s',(-40+180*clamp(p*1.4-i*0.06)).toFixed(2)+'%'));
+    return cur;
+  }
   const r=clamp((local-A*vh)/(B*vh));
   strip.style.transform=`translate3d(${vw - r*(stripW+0.45*vw)}px,0,0)`;
   giant.style.transform=`translate3d(${vw - r*(giantW+vw)}px,0,0)`;
@@ -305,9 +351,11 @@ return ()=>{
   removeEventListener('resize',layout);
   video.removeEventListener('seeking',onSeeking);
   video.removeEventListener('seeked',onSeeked);
+  if(HAS_RVFC && rvfcId) video.cancelVideoFrameCallback(rvfcId);
+  if(cbrand) cbrand.style.opacity=0;
   observers.forEach(o=>o.disconnect());
   timers.forEach(clearTimeout);
-  root.classList.remove('sticky','m-port','m-land','m-hp','anim-done');
+  root.classList.remove('sticky','m-port','m-land','m-hp','anim-done','svc-grid');
   if(REC) delete window.__recTime;
 };
 }

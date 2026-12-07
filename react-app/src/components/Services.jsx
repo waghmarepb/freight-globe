@@ -78,6 +78,11 @@ export default function Services() {
           preload="auto"
           poster="/assets/2307e4bf-be39-42b4-b579-e168aeccabf0.jpg"
         ></video>
+        {/* Navixpress branding painted on the container's long side; positioned frame by frame in freightScene.js */}
+        <div className="cbrand" id="cbrand" aria-hidden="true">
+          <img className="cb-w" src="/assets/brand/container-brand-white.png" alt="" />
+          <img className="cb-c" src="/assets/brand/container-brand-color.png" alt="" />
+        </div>
         <div className="giant" id="giant">Our services</div>
         <div className="speed" id="speed"><span id="kmh">00</span> KM/H</div>
         <div className="band">
