@@ -3,6 +3,10 @@
 import landDots from '../data/landDots.json';
 import { CONTAINER_BOXES, CONTAINER_FIRST, CONTAINER_FPS } from '../data/containerTrack.js';
 
+/** Logo palette — navy wordmark, cyan accent */
+const BRAND_CYAN = '#00a9e0';
+const CYAN_RGB = '0,169,224';
+
 export function initFreightScene(){
 let alive=true, rafId=0;
 const observers=[], timers=[];
@@ -151,8 +155,8 @@ const hlLines=$$('.hl .ln'), hfNav=$$('.site-bar .logo,.hnav a');
    - the next section begins where the white starts and keeps scrolling 1:1;
    - the edge decelerates and stops with the peak ~14% below the top, then the glow fades out
      over ~0.4 screens of further scroll while the next section scrolls up under it. */
-const HZ_STOPS=[[0,'rgba(255,255,255,0)'],[.985,'rgba(238,242,255,0)'],[1,'rgba(214,224,255,.6)'],[1.06,'#9fb2ff'],[1.14,'#5a80ff'],
-  [1.236,'#2f63ff'],[1.32,'#5a80ff'],[1.42,'#a9bcff'],[1.53,'#dfe6ff'],[1.65,'#ffffff']];
+const HZ_STOPS=[[0,'rgba(255,255,255,0)'],[.985,'rgba(230,247,252,0)'],[1,'rgba(184,235,249,.55)'],[1.06,'#7dd4f0'],[1.14,'#33c4eb'],
+  [1.236,BRAND_CYAN],[1.32,'#4dbde8'],[1.42,'#a8e4f6'],[1.53,'#e6f7fc'],[1.65,'#ffffff']];
 function horizon(e,o){
   if(o<=0.002 || e>1.04){ hz.style.display='none'; return; }
   const Rx=Math.max(0.75*vw, 0.9*vh), Ry=0.72*vh, cy=e*vh-Ry;   // wider on tall screens so the arch keeps the reel's gentle sag
@@ -177,7 +181,7 @@ function heroScroll(y){
     hlLines.forEach((el,i)=>{
       const o = j*(i%2?-1:1)*0.09*(k>0?1:0);
       el.style.transform = k>0 ? `translateX(${o.toFixed(3)}em)` : '';
-      el.style.textShadow = k>0 ? `${(-o*1.6).toFixed(3)}em 0 0 rgba(47,99,255,${(.7*k+.15).toFixed(2)}),${(o*.8).toFixed(3)}em 0 0 rgba(17,17,17,.25)` : '';
+      el.style.textShadow = k>0 ? `${(-o*1.6).toFixed(3)}em 0 0 rgba(0,169,224,${(.7*k+.15).toFixed(2)}),${(o*.8).toFixed(3)}em 0 0 rgba(17,17,17,.25)` : '';
       el.style.clipPath = k>0 ? `inset(0 ${(k*k*100).toFixed(1)}% 0 0)` : '';
     });
   }
@@ -205,18 +209,18 @@ function drawGlobe(now){
   const g=gx; g.setTransform(G.dpr,0,0,G.dpr,0,0); g.clearRect(0,0,G.w,G.h); g.globalAlpha=ie;
   // soft periwinkle haze + cobalt rim glow, strongest bottom-left (as in the mockup)
   let gr=g.createRadialGradient(cx-.05*R,cy+.08*R,R*.9,cx-.05*R,cy+.08*R,R*1.5);
-  gr.addColorStop(0,'rgba(47,99,255,.55)');gr.addColorStop(.12,'rgba(90,128,255,.32)');gr.addColorStop(.4,'rgba(169,188,255,.16)');gr.addColorStop(1,'rgba(238,242,255,0)');
+  gr.addColorStop(0,'rgba(0,169,224,.5)');gr.addColorStop(.12,'rgba(77,189,232,.28)');gr.addColorStop(.4,'rgba(168,228,246,.14)');gr.addColorStop(1,'rgba(230,247,252,0)');
   g.fillStyle=gr; g.fillRect(0,0,G.w,G.h);
   // sphere body
   gr=g.createRadialGradient(cx+.3*R,cy-.42*R,R*.05,cx+.1*R,cy-.15*R,R*1.25);
-  gr.addColorStop(0,'#ffffff');gr.addColorStop(.55,'#f6f8ff');gr.addColorStop(.85,'#e8eeff');gr.addColorStop(1,'#d5dfff');
+  gr.addColorStop(0,'#ffffff');gr.addColorStop(.55,'#f7fcfe');gr.addColorStop(.85,'#ecf7fc');gr.addColorStop(1,'#d4eef8');
   g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.fillStyle=gr; g.fill();
   g.save(); g.clip();
   gr=g.createRadialGradient(cx,cy,R*.8,cx,cy,R);
-  gr.addColorStop(0,'rgba(47,99,255,0)');gr.addColorStop(.75,'rgba(47,99,255,.10)');gr.addColorStop(1,'rgba(47,99,255,.42)');
+  gr.addColorStop(0,'rgba(0,169,224,0)');gr.addColorStop(.75,'rgba(0,169,224,.10)');gr.addColorStop(1,'rgba(0,169,224,.42)');
   g.fillStyle=gr; g.fillRect(cx-R,cy-R,2*R,2*R);
   gr=g.createLinearGradient(cx-.8*R,cy+.8*R,cx+.2*R,cy-.2*R);
-  gr.addColorStop(0,'rgba(47,99,255,.30)');gr.addColorStop(1,'rgba(47,99,255,0)');
+  gr.addColorStop(0,'rgba(0,169,224,.30)');gr.addColorStop(1,'rgba(0,169,224,0)');
   g.fillStyle=gr; g.fillRect(cx-R,cy-R,2*R,2*R);
   // land dots, depth-shaded and foreshortened toward the limb
   const B=[[],[],[],[],[]], dr=Math.max(.9,1.75*s);
@@ -230,10 +234,10 @@ function drawGlobe(now){
   g.restore(); g.globalAlpha=ie;
   // crisp rim: white highlight top-right, cobalt line elsewhere
   g.lineWidth=Math.max(1,1.4*s);
-  g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.strokeStyle='rgba(47,99,255,.38)'; g.stroke();
+  g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.strokeStyle='rgba(0,169,224,.38)'; g.stroke();
   g.beginPath(); g.arc(cx,cy,R-.8,-2.4,-.3); g.strokeStyle='rgba(255,255,255,.9)'; g.stroke();
   // route arcs (draw in after load), clipped to the visible hemisphere
-  g.lineWidth=Math.max(1,1.15*s); g.strokeStyle='rgba(47,99,255,.8)';
+  g.lineWidth=Math.max(1,1.15*s); g.strokeStyle='rgba(0,169,224,.8)';
   ARCS.forEach((pts,ai)=>{
     const pr=RM?1:clamp((t-1.0-ai*.18)/1.1), n=Math.floor(pr*(pts.length-1)); if(n<1) return;
     g.beginPath(); let pen=false;
@@ -248,7 +252,7 @@ function drawGlobe(now){
     const p=rot(c.v[0],c.v[1],c.v[2],cl,sl,ct,st), a=clamp(p[2]*5)*(RM?1:clamp((t-.8-i*.16)/.6)); if(a<=0) return;
     const X=cx+R*p[0], Y=cy-R*p[1], pr=Math.max(3,4.6*s);
     g.globalAlpha=ie*a;
-    g.beginPath(); g.arc(X,Y,pr,0,Math.PI*2); g.fillStyle='#2f63ff'; g.fill(); g.lineWidth=1.5; g.strokeStyle='#fff'; g.stroke();
+    g.beginPath(); g.arc(X,Y,pr,0,Math.PI*2); g.fillStyle=BRAND_CYAN; g.fill(); g.lineWidth=1.5; g.strokeStyle='#fff'; g.stroke();
     g.fillStyle='#111'; g.fillText(c.n, X, Y-pr-G.label*.55);
   });
   g.globalAlpha=1;
@@ -269,11 +273,11 @@ function frame(now){
 /* ---------- glitch double-exposure reveal ---------- */
 function glitch(el,delay){
   return el.animate([
-    {opacity:0,clipPath:'inset(0 100% 0 0)',transform:'translateX(-.05em)',textShadow:'-.12em 0 0 rgba(47,99,255,.8),.07em 0 0 rgba(17,17,17,.25)'},
-    {opacity:1,clipPath:'inset(0 38% 0 0)',transform:'translateX(.035em)',textShadow:'.09em 0 0 rgba(47,99,255,.65),-.05em 0 0 rgba(17,17,17,.3)',offset:.3},
-    {opacity:.8,clipPath:'inset(0 0 0 0)',transform:'translateX(-.018em)',textShadow:'-.045em 0 0 rgba(47,99,255,.55),.025em 0 0 rgba(17,17,17,.2)',offset:.55},
-    {opacity:1,clipPath:'inset(0 0 0 0)',transform:'translateX(.008em)',textShadow:'.015em 0 0 rgba(47,99,255,.35),0 0 0 rgba(17,17,17,0)',offset:.78},
-    {opacity:1,clipPath:'inset(0 0 0 0)',transform:'none',textShadow:'0 0 0 rgba(47,99,255,0),0 0 0 rgba(17,17,17,0)'}
+    {opacity:0,clipPath:'inset(0 100% 0 0)',transform:'translateX(-.05em)',textShadow:'-.12em 0 0 rgba(0,169,224,.8),.07em 0 0 rgba(17,17,17,.25)'},
+    {opacity:1,clipPath:'inset(0 38% 0 0)',transform:'translateX(.035em)',textShadow:'.09em 0 0 rgba(0,169,224,.65),-.05em 0 0 rgba(17,17,17,.3)',offset:.3},
+    {opacity:.8,clipPath:'inset(0 0 0 0)',transform:'translateX(-.018em)',textShadow:'-.045em 0 0 rgba(0,169,224,.55),.025em 0 0 rgba(17,17,17,.2)',offset:.55},
+    {opacity:1,clipPath:'inset(0 0 0 0)',transform:'translateX(.008em)',textShadow:'.015em 0 0 rgba(0,169,224,.35),0 0 0 rgba(17,17,17,0)',offset:.78},
+    {opacity:1,clipPath:'inset(0 0 0 0)',transform:'none',textShadow:'0 0 0 rgba(0,169,224,0),0 0 0 rgba(17,17,17,0)'}
   ],{duration:900,delay,easing:'steps(14,end)',fill:'backwards'});
 }
 const fadeUp=(el,delay,d=800,dy=14)=>{const a=el.animate([{opacity:0,transform:`translateY(${dy}px)`},{opacity:1,transform:'none'}],{duration:d,delay,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});a.onfinish=()=>el.classList.remove('ent');return a;};

@@ -1,7 +1,18 @@
 @font-face{font-family:Anton;src:url('./fonts/anton.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Archivo;src:url('./fonts/archivo.woff2') format('woff2');font-weight:400 800;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('./fonts/jetbrains-mono.woff2') format('woff2');font-weight:400 500;font-display:swap}
-:root{--ink:#111;--white:#fff;--cobalt:#2f63ff;--giant:#e9e9e9;--muted:#5d6270;--muted2:#6b6f78;--wash:#eef2ff;
+:root{
+  /* Navixpress logo: navy wordmark + cyan tagline */
+  --brand-navy:#00338d;
+  --brand-navy-hover:#002566;
+  --brand-cyan:#00a9e0;
+  --brand-cyan-hover:#008fc4;
+  --brand-cyan-soft:#e6f7fc;
+  --brand-cyan-muted:#7dd4f0;
+  --ink:#111;--white:#fff;
+  --primary:var(--brand-navy);
+  --cobalt:var(--brand-cyan);
+  --giant:#e9e9e9;--muted:#5d6270;--muted2:#6b6f78;--wash:var(--brand-cyan-soft);
   --content-gutter:clamp(16px,2.5vw,32px);
   --uc:1px;--uv:1px;--us:1px;--u:1px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,12 +60,12 @@ a{color:inherit;text-decoration:none}
 .lede{font-size:max(calc(18.2*var(--uc)),13px);line-height:1.45;color:var(--muted);margin-top:calc(21*var(--uc));max-width:max(calc(418*var(--uc)),250px)}
 .btns{display:flex;gap:calc(15*var(--uc));margin-top:calc(19*var(--uc));flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:max(calc(40*var(--uc)),34px);
-  padding:0 max(calc(25*var(--uc)),16px);border-radius:999px;border:1.3px solid var(--cobalt);
-  font:400 max(calc(12*var(--uc)),11px)/1 'JetBrains Mono',monospace;letter-spacing:.09em;text-transform:uppercase;transition:background .25s,color .25s}
-.btn.fill{background:var(--cobalt);color:#fff}
-.btn.fill:hover{background:#1f4fe0;border-color:#1f4fe0}
-.btn.line{color:var(--cobalt);background:transparent}
-.btn.line:hover{background:var(--cobalt);color:#fff}
+  padding:0 max(calc(25*var(--uc)),16px);border-radius:999px;border:1.3px solid var(--primary);
+  font:400 max(calc(12*var(--uc)),11px)/1 'JetBrains Mono',monospace;letter-spacing:.09em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.btn.fill{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.fill:hover{background:var(--brand-navy-hover);border-color:var(--brand-navy-hover)}
+.btn.line{color:var(--primary);background:transparent;border-color:var(--primary)}
+.btn.line:hover{background:var(--primary);color:#fff}
 
 /* ---------- STATS ---------- */
 .stats{position:relative;z-index:3;background:#fff;padding-bottom:calc(72*var(--us))}
@@ -140,7 +151,7 @@ a{color:inherit;text-decoration:none}
 .card h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:calc(26*var(--u));line-height:1.05;text-transform:uppercase;margin-top:calc(22*var(--u))}
 .card p{font-size:calc(12.4*var(--u));line-height:1.5;margin-top:calc(14*var(--u))}
 .card-link{display:block;color:inherit;text-decoration:none;height:100%;outline-offset:4px}
-.card-more{display:block;margin-top:calc(10*var(--u));font-size:calc(9*var(--u));letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.card-more{display:block;margin-top:calc(10*var(--u));font-size:calc(9*var(--u));letter-spacing:.1em;text-transform:uppercase;color:var(--brand-cyan);opacity:.9}
 .card-link:hover .card-more,.card-link:focus-visible .card-more{opacity:1}
 /* one-screen services (desktop/tablet) */
 .svc-grid .giant{top:calc(var(--edge-px) - .8*var(--gfs,330px));opacity:var(--ph,0);transition:opacity .6s ease}
@@ -244,8 +255,8 @@ a{color:inherit;text-decoration:none}
 .contact-cta{display:flex;flex-wrap:wrap;gap:12px}
 .cbtn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:14px;white-space:nowrap;transition:background .2s,border-color .2s}
 .cbtn:hover{border-color:#fff}
-.cbtn-pri{background:var(--cobalt);border-color:var(--cobalt)}
-.cbtn-pri:hover{background:#1f4fe0;border-color:#1f4fe0}
+.cbtn-pri{background:var(--primary);border-color:var(--primary)}
+.cbtn-pri:hover{background:var(--brand-navy-hover);border-color:var(--brand-navy-hover)}
 .contact-main{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:calc(48*var(--u));padding:calc(48*var(--u)) 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .contact-label{font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin-bottom:18px}
 .contact-text{font-style:normal;font-size:15px;line-height:1.6;color:rgba(255,255,255,.9);max-width:30ch}
@@ -281,7 +292,7 @@ a{color:inherit;text-decoration:none}
 .legal-page{min-height:100svh;background:#fff;color:var(--ink)}
 .legal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid #e8eaef;flex-wrap:wrap}
 .legal-logo img{display:block;height:40px;width:auto}
-.legal-back{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt)}
+.legal-back{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
 .legal-main{max-width:720px;margin:0 auto;padding:40px 22px 56px}
 .legal-main h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(32px,8vw,48px);line-height:1.05;text-transform:uppercase}
 .legal-main h2{font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin:28px 0 12px}
