@@ -5,5 +5,4 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
-_pptx_extract/
-_navix.zip
+.vercel
