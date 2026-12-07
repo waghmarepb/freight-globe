@@ -89,7 +89,7 @@ export default function Services() {
           <div className="strip" id="strip">
             <div className="lead">
               <h2>
-                Our<br />services.<br /><b>One group.</b>
+                Our <br />services. <br /><b>One group.</b>
               </h2>
               <div className="cols">
                 <p>
@@ -110,6 +110,7 @@ export default function Services() {
                   <svg viewBox="0 0 38 38">{c.icon}</svg>
                   <h3>
                     {c.title[0]}
+                    {c.title[0].endsWith('-') ? '' : ' '}
                     <br />
                     {c.title[1]}
                   </h3>

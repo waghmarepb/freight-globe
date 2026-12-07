@@ -60,15 +60,16 @@ function layout(){
   Object.assign(video.style,{width:W+'px',height:Hc+'px',left:L+'px',top:T+'px'});
   H=Hc; edge=T+0.448*Hc;
   VB={l:L,t:T,w:W,h:Hc};
-  brandOn = vw>900;            // box data is measured on the desktop clip; the phone clip is a different file
+  brandOn = true;
   placeBrand(brandT);
   scene.style.setProperty('--edge-px',edge+'px');
   scene.style.setProperty('--line',(T+0.9*Hc)+'px');
-  const want = vw<=900 ? 'b3718419-7a0a-478d-bfb0-0ff8bef7f3f7' : '409763c0-95f4-49d3-a601-dc564d55072b';
-  const src = vw<=900 ? 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/'+want+'.mp4' : '/assets/'+want+'.mp4';
+  // one clip for every screen: the container branding is measured on this file (phones only frame it differently)
+  const want = '409763c0-95f4-49d3-a601-dc564d55072b';
+  const src = '/assets/'+want+'.mp4';
   if(!video.src.includes(want)){ video.src=src; video.load(); }
-  // desktop/tablet: all services on one screen (no sideways strip); phones keep the sideways strip
-  grid = !hp;
+  // all services on one screen (no sideways strip); phones get a compact layout in CSS
+  grid = true;
   root.classList.toggle('svc-grid',grid);
   giant.style.fontSize='';
   stripW = strip.scrollWidth; giantW = giant.scrollWidth;
