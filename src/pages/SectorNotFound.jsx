@@ -3,7 +3,7 @@ import ServiceShell from '../components/services/ServiceShell.jsx';
 export default function SectorNotFound() {
   return (
     <ServiceShell title="Sector not found">
-      <section className="stats service-doc">
+      <section className="stats service-doc catalog-doc">
         <div className="stats-frame">
           <div className="service-index-head">
             <p className="over">Navixpress</p>

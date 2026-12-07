@@ -25,7 +25,7 @@ export default function CatalogDocPage({
 
   return (
     <ServiceShell title={shellTitle}>
-      <section className="stats service-doc" aria-labelledby="catalog-doc-title">
+      <section className="stats service-doc catalog-doc" aria-labelledby="catalog-doc-title">
         <div className="stats-frame">
           <div className="stats-main">
             <div className="pin">

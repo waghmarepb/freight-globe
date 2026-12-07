@@ -66,7 +66,7 @@ export const SECTORS = [
   base(
     'energy',
     'Conventional and Non-Conventional Energy',
-    ['Conventional', '& renewable', 'energy'],
+    ['Conventional', 'and non-conventional', 'energy'],
     'energy.jpg',
     'Wind turbines and energy infrastructure',
     'Heavy and project-oriented freight for power generation, renewables, and energy infrastructure.',
@@ -185,7 +185,7 @@ export const SECTORS = [
   base(
     'packages-express',
     'Packages/Express',
-    ['Packages', '/ express'],
+    ['Packages', '& express'],
     'packages-express.jpg',
     'Courier parcels and express shipments',
     'High-velocity parcel, courier, and e-commerce style movements with predictable cut-offs.',

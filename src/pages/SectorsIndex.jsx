@@ -9,7 +9,7 @@ export default function SectorsIndex() {
 
   return (
     <ServiceShell title="Industry sectors">
-      <section className="stats service-doc service-index-page" aria-labelledby="sectors-index-title">
+      <section className="stats service-doc catalog-doc service-index-page" aria-labelledby="sectors-index-title">
         <div className="stats-frame">
           <div className="service-index-head">
             <p className="over">Deals in sectors</p>

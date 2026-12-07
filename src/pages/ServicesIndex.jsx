@@ -9,7 +9,7 @@ export default function ServicesIndex() {
 
   return (
     <ServiceShell title="Our services">
-      <section className="stats service-doc service-index-page" aria-labelledby="services-index-title">
+      <section className="stats service-doc catalog-doc service-index-page" aria-labelledby="services-index-title">
         <div className="stats-frame">
           <div className="service-index-head">
             <p className="over">One window solution</p>
